@@ -1,0 +1,17 @@
+# Ignore all checkpoints in signal_model_v3
+signal_model_v3/*.pt
+
+
+# Ignore preprocessed/raw data folder
+data_prep_acc/
+
+# Ignore requested files/folders
+cleanup_old_checkpoints.sh
+KFOLD_VALIDATION.md
+LICENCE
+__pycache__/
+
+# tensorboard logs
+runs/
+tensorboard/
+*.tfevents.*
