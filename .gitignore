@@ -1,17 +1,36 @@
-# Ignore all checkpoints in signal_model_v3
-signal_model_v3/*.pt
-
-
-# Ignore preprocessed/raw data folder
-data_prep_acc/
-
-# Ignore requested files/folders
-cleanup_old_checkpoints.sh
-KFOLD_VALIDATION.md
-LICENCE
+# ── Python ──
 __pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
 
-# tensorboard logs
+# ── Training outputs ──
+outputs/
+signal_model_v3/
+test_results/
+
+# ── Data (too large for git) ──
+data_prep_acc/
+data/
+
+# ── TensorBoard ──
 runs/
 tensorboard/
 *.tfevents.*
+
+# ── Checkpoints ──
+*.pt
+
+# ── IDE / OS ──
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# ── Legacy / misc ──
+cleanup_old_checkpoints.sh
+KFOLD_VALIDATION.md
+LICENCE

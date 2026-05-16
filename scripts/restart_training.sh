@@ -9,9 +9,9 @@ echo "=================================================="
 echo ""
 
 # Check if in correct directory
-if [ ! -f "train_signal_v2.py" ]; then
+if [ ! -f "scripts/train.py" ]; then
     echo "❌ ERROR: Not in correct directory!"
-    echo "   Please run from: ~/Desktop/MTP_N_A/Gen-main"
+    echo "   Please run from the project root (where scripts/ directory is)"
     exit 1
 fi
 
@@ -46,17 +46,17 @@ echo "=================================================="
 echo ""
 
 # Archive old broken model
-if [ -d "signal_model_v3" ]; then
+if [ -d "outputs" ]; then
     TIMESTAMP=$(date +%Y%m%d_%H%M%S)
-    BACKUP_DIR="signal_model_v3_OLD_BROKEN_${TIMESTAMP}"
-    echo "📦 Archiving old broken model..."
-    mv signal_model_v3 "$BACKUP_DIR"
+    BACKUP_DIR="outputs_OLD_${TIMESTAMP}"
+    echo "📦 Archiving old model..."
+    mv outputs "$BACKUP_DIR"
     echo "   Moved to: $BACKUP_DIR"
 fi
 
 # Create fresh directory
-mkdir -p signal_model_v3
-echo "✅ Created fresh model directory: signal_model_v3"
+mkdir -p outputs
+echo "✅ Created fresh model directory: outputs"
 
 echo ""
 echo "=================================================="
@@ -69,11 +69,6 @@ echo "  ✓ ControlNet scale: 0.1 → 1.0"
 echo "  ✓ Learning rate: 1e-4 → 5e-5 with warmup"
 echo "  ✓ SNR weighting: min_snr → truncated_snr"
 echo "  ✓ Better diagnostics added"
-echo ""
-echo "Expected behavior:"
-echo "  • First epoch should show scale check with Signal max ~1-5"
-echo "  • Loss should decrease within first 10-20 epochs"
-echo "  • Generated samples at epoch 5 should show structure"
 echo ""
 echo "Press Ctrl+C to cancel, or Enter to start training..."
 read
@@ -92,15 +87,15 @@ fi
 echo "🏃 Starting training..."
 echo ""
 
-python train_signal_v2.py \
+python scripts/train.py \
     --data_dir data_prep_acc/processed_dynamic \
-    --output_dir signal_model_v3 \
+    --output_dir outputs \
     --batch_size 2 \
     --pack_size 1 \
     --epochs 500 \
     --mixed_precision \
     --multi_gpu \
-    2>&1 | tee signal_model_v3/training.log
+    2>&1 | tee outputs/training.log
 
 # Note: --normalize is now TRUE by default, no need to specify!
 
@@ -110,7 +105,7 @@ echo "Training completed or interrupted"
 echo "=================================================="
 echo ""
 echo "Check results:"
-echo "  Generated samples: signal_model_v3/generated/"
-echo "  TensorBoard: tensorboard --logdir signal_model_v3/tensorboard"
-echo "  Training log: signal_model_v3/training.log"
+echo "  Generated samples: outputs/generated/"
+echo "  TensorBoard: tensorboard --logdir outputs/tensorboard"
+echo "  Training log: outputs/training.log"
 echo ""

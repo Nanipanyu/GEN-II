@@ -16,9 +16,9 @@ echo "  ✅ TensorBoard logging for all metrics"
 echo "  ✅ Scheduled validation every 20 epochs (plus final epoch)"
 echo ""
 echo "Output:"
-echo "  • Checkpoints: signal_model_v3/*.pt"
-echo "  • Validation plots: signal_model_v3/validation_plots/epoch_XXXX/"
-echo "  • TensorBoard: signal_model_v3/tensorboard/"
+echo "  • Checkpoints: outputs/*.pt"
+echo "  • Validation plots: outputs/validation_plots/epoch_XXXX/"
+echo "  • TensorBoard: outputs/tensorboard/"
 echo ""
 echo "========================================================================"
 echo ""
@@ -30,9 +30,9 @@ if [ -d "mtp" ]; then
 fi
 
 # Start training
-python train_signal_v2.py \
+python scripts/train.py \
     --data_dir data_prep_acc/processed_dynamic \
-    --output_dir signal_model_v3 \
+    --output_dir outputs \
     --epochs 500 \
     --batch_size 2 \
     --pack_size 2 \
@@ -58,9 +58,9 @@ echo "========================================================================"
 echo "Training complete!"
 echo ""
 echo "To view results:"
-echo "  tensorboard --logdir signal_model_v3/tensorboard --port 6006"
+echo "  tensorboard --logdir outputs/tensorboard --port 6006"
 echo ""
 echo "To check validation plots:"
-echo "  ls -lh signal_model_v3/validation_plots/epoch_*/"
+echo "  ls -lh outputs/validation_plots/epoch_*/"
 echo ""
 echo "========================================================================"

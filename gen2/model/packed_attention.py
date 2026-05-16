@@ -252,7 +252,7 @@ class PackedMultiHeadAttention(nn.Module):
         
         # RoPE if enabled
         if use_rope:
-            from rope_embeddings import RotaryPositionEmbedding
+            from gen2.model.rope_embeddings import RotaryPositionEmbedding
             self.rope = RotaryPositionEmbedding(
                 dim=self.head_dim,
                 base=rope_base,

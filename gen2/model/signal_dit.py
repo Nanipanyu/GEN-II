@@ -14,10 +14,10 @@ import torch.nn as nn
 import torch.nn.functional as F
 import math
 
-from rope_embeddings import RotaryPositionEmbedding
-from spectral_controlnet import SpectralControlNet
-from metadata_encoder import MetadataEncoder, MetadataConditionedBlock
-from packed_attention import PackedMultiHeadAttention
+from gen2.model.rope_embeddings import RotaryPositionEmbedding
+from gen2.model.spectral_controlnet import SpectralControlNet
+from gen2.model.metadata_encoder import MetadataEncoder, MetadataConditionedBlock
+from gen2.model.packed_attention import PackedMultiHeadAttention
 
 
 class PositionalEmbedding(nn.Module):
