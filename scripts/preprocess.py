@@ -7,7 +7,7 @@ computes envelope, and saves each component as an NPZ file — the same format
 expected by the inference pipeline.
 
 Usage:
-    python scripts/preprocess.py --input_dir test_data --output_dir test_data_processed
+    python scripts/preprocess.py --input_dir data --output_dir test_data_processed
 """
 
 import numpy as np
@@ -149,7 +149,7 @@ def preprocess_at2_files(input_dir, output_dir):
 
 def main():
     parser = argparse.ArgumentParser(description='Preprocess AT2 test data')
-    parser.add_argument('--input_dir', type=str, default='test_data',
+    parser.add_argument('--input_dir', type=str, default='data',
                         help='Directory containing raw AT2 files')
     parser.add_argument('--output_dir', type=str, default='test_data_processed',
                         help='Directory to save processed NPZ files')
